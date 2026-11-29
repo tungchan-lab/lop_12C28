@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thành viên lớp 12C28 – THPT Nguyễn Văn Trỗi (Phân hiệu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand:#e8d5b7;
+  --chalk:#f7f0e3;
+  --yellow:#d99a1e;
+  --gold:#8a5a0b;
+  --brown:#4a2c17;
+  --brown-2:#6b4226;
+  --ink:#2b1a10;
+  --muted:#5c4433;
+  --line:#dcc9aa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:var(--chalk);line-height:1.65}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* Header giống trang chính */
+header{position:sticky;top:0;z-index:10;background:var(--sand);color:var(--brown);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-weight:800;text-decoration:none}
+nav ul{display:flex;gap:24px;list-style:none;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:500;font-size:.93rem;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--yellow)}
+
+/* Tiêu đề trang */
+.page-head{background:linear-gradient(180deg,#ecdcc0 0%,var(--sand) 100%);padding:40px 0 30px;border-bottom:1px solid var(--line)}
+.back{display:inline-block;font-size:.9rem;font-weight:600;text-decoration:none;color:var(--brown);margin-bottom:10px}
+.back:hover{text-decoration:underline}
+.page-head h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15;color:var(--brown);font-weight:800}
+.page-head p{color:var(--muted);margin-top:6px}
+
+/* Thống kê nhanh */
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.stat{background:#fffaf0;border:1px solid var(--line);border-radius:10px;padding:8px 16px}
+.stat b{font-size:1.25rem;color:var(--brown);margin-right:6px}
+.stat span{color:var(--muted);font-size:.9rem}
+
+/* Thanh tìm kiếm + lọc (dính khi cuộn) */
+.toolbar{position:sticky;top:64px;z-index:9;background:var(--chalk);border-bottom:1px solid var(--line);padding:12px 0}
+.toolbar .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.search{flex:1 1 240px;font:inherit;color:var(--ink);background:#fffaf0;border:1px solid var(--line);border-radius:99px;padding:10px 18px}
+.search::placeholder{color:var(--muted)}
+.search:focus{outline:none;border-color:var(--yellow);box-shadow:0 0 0 3px #d99a1e33}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:inherit;font-size:.88rem;font-weight:600;color:var(--brown);background:#fffaf0;border:1px solid var(--line);border-radius:99px;padding:7px 14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.chip:hover{border-color:var(--yellow)}
+.chip[aria-pressed=true]{background:var(--brown);border-color:var(--brown);color:#f7e7c4}
+
+main{padding:32px 0 64px}
+.count{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+
+/* Giáo viên chủ nhiệm */
+.teacher{display:flex;align-items:center;gap:16px;background:#fbefd2;border:2px solid var(--yellow);border-radius:12px;padding:16px 20px;max-width:440px;margin-bottom:32px}
+.teacher .avatar{width:64px;height:64px;font-size:1.5rem;margin:0}
+.teacher strong{display:block;color:var(--brown);font-size:1.05rem}
+.teacher small{color:var(--muted)}
+
+/* Nhóm + thẻ thành viên */
+.group{margin-bottom:34px}
+.group h2{font-size:1.15rem;color:var(--brown);margin-bottom:12px;display:flex;align-items:baseline;gap:10px}
+.group h2 small{font-size:.85rem;font-weight:500;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.member{display:flex;align-items:center;gap:12px;background:#fffaf0;border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:0}
+.member.lead{border:2px solid var(--yellow);background:#fbefd2}
+.avatar{flex:none;width:44px;height:44px;border-radius:50%;background:var(--brown);color:#f2c14e;font-weight:800;display:grid;place-items:center}
+.member.lead .avatar{box-shadow:0 0 0 3px var(--yellow)}
+.info{min-width:0}
+.info strong{display:block;font-size:.95rem;color:var(--ink);overflow-wrap:anywhere;line-height:1.35}
+.info small{color:var(--muted);font-size:.82rem}
+.member.lead .info small{color:var(--brown);font-weight:600}
+mark{background:#d99a1e4d;color:inherit;border-radius:3px;padding:0 1px}
+
+.empty{text-align:center;color:var(--muted);padding:48px 0}
+
+footer{background:#2e1c10;color:#d8c3a5;text-align:center;padding:22px 0;font-size:.9rem}
+footer a{color:#f2c14e}
+
+@media(max-width:760px){
+  .nav{height:auto;padding:10px 20px;flex-direction:column;gap:6px}
+  nav ul{gap:14px}
+  .toolbar{top:0;position:static}
+}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">THPT Nguyễn Văn Trỗi – Phân hiệu</a>
+    <nav aria-label="Điều hướng lớp">
+      <ul>
+        <li><a href="index.html#ve-lop">Về lớp</a></li>
+        <li><a href="thanh_vien.html" aria-current="page">Thành viên</a></li>
+        <li><a href="index.html#tkb">Thời khóa biểu</a></li>
+        <li><a href="index.html#thanh-tich">Thành tích</a></li>
+        <li><a href="index.html#hinh-anh">Hình ảnh</a></li>
+        <li><a href="index.html#letters">Hộp thư</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="wrap">
+    <a class="back" href="index.html">← Về trang lớp</a>
+    <h1>Thành viên lớp 12C28</h1>
+    <p>Giáo viên chủ nhiệm, ban cán sự và các bạn học sinh theo từng tổ.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</div>
+
+<div class="toolbar">
+  <div class="wrap">
+    <input class="search" id="search" type="search" placeholder="Tìm tên bạn..." aria-label="Tìm thành viên theo tên" autocomplete="off">
+    <div class="chips" id="chips" role="group" aria-label="Lọc theo nhóm"></div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div class="teacher" id="teacher"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div id="list"></div>
+  </div>
+</main>
+
+<footer>© 2026 Lớp 12C28 – Trường THPT Nguyễn Văn Trỗi (Phân hiệu) · <a href="index.html">Về trang chủ lớp</a></footer>
+
+<script>
+// ====== DỮ LIỆU: sửa tên / chức vụ ở đây ======
+// r: chức vụ (để trống = Học sinh) · bcs: true nếu thuộc ban cán sự · lead: true nếu là tổ trưởng
+const TEACHER = { name: "Lê Thị Hồng Loan", role: "Cô Loan · Giáo viên chủ nhiệm" };
+
+const TEAMS = [
+  { name: "Tổ 1", members: [
+    { n: "Lê Uyên Trang", r: "Tổ trưởng tổ 1", lead: true },
+    { n: "Nguyễn Hoài Thương" }, { n: "Nguyễn Hoàng Bảo Nhi" }, { n: "Đặng Quỳnh Nhi" },
+    { n: "Vũ Trường An" }, { n: "Nguyễn Ngọc Gia Hân" }, { n: "Hà Ngọc Hoàng Phương" },
+    { n: "Nguyễn Thanh Tâm" }, { n: "Lại Thị Thanh Huế" }, { n: "Nguyễn Hoàng Thiên" }
+  ]},
+  { name: "Tổ 2", members: [
+    { n: "Nguyễn Ngọc Ninh Trân", r: "Tổ trưởng tổ 2", lead: true },
+    { n: "Lê Hoàng Thanh Thanh" },
+    { n: "Nguyễn Nhật Thúy Vy", r: "Lớp trưởng", bcs: true },
+    { n: "Bùi Nhã Khang" }, { n: "Đỗ Ngọc Huyền Trâm" },
+    { n: "Hồ Nguyễn Ngọc Vy", r: "Bí thư", bcs: true },
+    { n: "Nguyễn Hồ Lan Quỳnh" },
+    { n: "Dương Hoài Anh Thư", r: "Lớp phó", bcs: true },
+    { n: "Nguyễn Duy Long" }
+  ]},
+  { name: "Tổ 3", members: [
+    { n: "Nguyễn Khánh Quỳnh", r: "Tổ trưởng tổ 3", lead: true },
+    { n: "Nguyễn Vũ Tiến Tú", r: "Lớp phó lao động", bcs: true },
+    { n: "Phạm Gia Hưng" }, { n: "Nguyễn Duy Anh Thư" }, { n: "Trần Đỗ Minh Thư" },
+    { n: "Đặng Minh Thư" }, { n: "Nguyễn Xuân Nhật Anh" }, { n: "Lê Trần Anh Thư" },
+    { n: "Thái Khánh Linh" }
+  ]},
+  { name: "Tổ 4", members: [
+    { n: "Nguyễn Lê Thảo Nguyên", r: "Tổ trưởng tổ 4", lead: true },
+    { n: "Nguyễn Hoàng Ngân" }, { n: "Đào Mỹ Hải Anh" }, { n: "Hoàng Như Lan" },
+    { n: "Đặng Hòa Phương" }, { n: "Lê Nguyễn Thanh Thảo" }
+  ]}
+];
+// ==============================================
+
+const $ = id => document.getElementById(id);
+const all = TEAMS.flatMap(t => t.members.map(m => ({ ...m, team: t.name })));
+const officers = all.filter(m => m.bcs);
+let filter = "all", query = "";
+
+const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").toLowerCase();
+const initial = name => name.trim().split(/\s+/).pop().charAt(0).toUpperCase();
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// Tô sáng đoạn khớp khi tìm kiếm (không phân biệt dấu)
+function highlight(name) {
+  if (!query) return esc(name);
+  const i = norm(name).indexOf(query);
+  if (i < 0) return esc(name);
+  return esc(name.slice(0, i)) + "<mark>" + esc(name.slice(i, i + query.length)) + "</mark>" + esc(name.slice(i + query.length));
+}
+
+function card(m) {
+  const cls = m.lead || m.bcs ? "member lead" : "member";
+  const role = m.r || "Học sinh";
+  const extra = filter === "bcs" ? " · " + m.team : "";
+  return `<div class="${cls}"><div class="avatar">${initial(m.n)}</div>` +
+         `<div class="info"><strong>${highlight(m.n)}</strong><small>${esc(role)}${extra}</small></div></div>`;
+}
+
+function render() {
+  const match = m => !query || norm(m.n).includes(query);
+  let groups;
+  if (filter === "bcs") groups = [{ title: "Ban cán sự", list: officers }];
+  else if (filter === "all") groups = TEAMS.map(t => ({ title: t.name, list: t.members.map(m => ({ ...m, team: t.name })) }));
+  else groups = TEAMS.filter(t => t.name === filter).map(t => ({ title: t.name, list: t.members.map(m => ({ ...m, team: t.name })) }));
+
+  groups = groups.map(g => ({ ...g, list: g.list.filter(match) })).filter(g => g.list.length);
+  const shown = groups.reduce((n, g) => n + g.list.length, 0);
+
+  $("count").textContent = shown === all.length && !query && filter === "all"
+    ? `Tất cả ${all.length} bạn học sinh` : `Hiển thị ${shown} bạn`;
+
+  $("list").innerHTML = groups.length
+    ? groups.map(g => `<section class="group"><h2>${g.title} <small>${g.list.length} bạn</small></h2>` +
+        `<div class="grid">${g.list.map(card).join("")}</div></section>`).join("")
+    : `<p class="empty">Không tìm thấy bạn nào tên “${esc($("search").value)}”.</p>`;
+}
+
+function renderChips() {
+  const items = [["all", "Tất cả"], ["bcs", "Ban cán sự"], ...TEAMS.map(t => [t.name, t.name])];
+  $("chips").innerHTML = items.map(([id, label]) =>
+    `<button class="chip" type="button" data-id="${id}" aria-pressed="${id === filter}">${label}</button>`).join("");
+}
+
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip");
+  if (!b) return;
+  filter = b.dataset.id;
+  renderChips();
+  render();
+});
+$("search").addEventListener("input", e => { query = norm(e.target.value.trim()); render(); });
+
+$("teacher").innerHTML = `<div class="avatar">${initial(TEACHER.name)}</div><div><strong>${esc(TEACHER.name)}</strong><small>${esc(TEACHER.role)}</small></div>`;
+$("stats").innerHTML =
+  `<div class="stat"><b>${all.length}</b><span>Học sinh</span></div>` +
+  `<div class="stat"><b>${TEAMS.length}</b><span>Tổ</span></div>` +
+  `<div class="stat"><b>${officers.length}</b><span>Ban cán sự</span></div>`;
+
+renderChips();
+render();
+</script>
+</body>
+</html>
